@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Solutions</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: #0d0d0d;
+            color: #e0e0e0;
+        }
+
+        header {
+            background: #1a1a1a;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #6a00ff;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #b580ff;
+            font-size: 2rem;
+        }
+
+        .store-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+
+        .item {
+            background: #1a1a1a;
+            border: 1px solid #3d0066;
+            border-radius: 12px;
+            width: 280px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .item:hover {
+            transform: translateY(-5px);
+            border-color: #6a00ff;
+        }
+
+        .item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .item h2 {
+            color: #caa0ff;
+            margin-bottom: 10px;
+        }
+
+        .item p {
+            font-size: 0.9rem;
+            color: #cfcfcf;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background: #6a00ff;
+            border: none;
+            padding: 12px 20px;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .buy-btn:hover {
+            background: #8b33ff;
+        }
+
+        /* Checkout Modal */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            border: 1px solid #6a00ff;
+            position: relative;
+        }
+
+        .modal h3 {
+            margin-top: 0;
+            color: #caa0ff;
+        }
+
+        /* Close (X) Button */
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            color: #caa0ff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #8b33ff;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #3d0066;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        .submit-btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background: #6a00ff;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #8b33ff;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Your Store</h1>
+</header>
+
+<div class="store-container">
+
+    <!-- PRODUCT 1 -->
+    <div class="item">
+        <img src="https://gcdnb.pbrd.co/images/ofePD4B9TZkD.png?o=1" alt="Product 1">
+        <h2>Beamng Steam Account</h2>
+        <p>Beamng on a fresh steam account.</p>
+        <button class="buy-btn" onclick="openCheckout('Beamng Steam Account')">Buy Now</button>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="item">
+        <img src="https://gcdnb.pbrd.co/images/AZt0pcJzu3nU.png?o=1" alt="Product 2">
+        <h2>Modded GTA V Account</h2>
+        <p>Includes Steam and Rockstar login.</p>
+        <button class="buy-btn" onclick="openCheckout('Modded GTA V Account')">Buy Now</button>
+    </div>
+
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal-bg" id="modal-bg">
+    <div class="modal">
+        <span class="close-btn" onclick="closeCheckout()">✖</span>
+        <h3>Checkout</h3>
+        <p id="selected-item" style="color:#b580ff;"></p>
+        <p style="color:#888; font-size:0.9rem; margin-top:5px;">*We Need Your Email To Contact You*</p>
+        <input type="email" id="email" placeholder="Enter your email">
+        <button class="submit-btn" onclick="submitOrder()">Submit</button>
+    </div>
+</div>
+
+<script>
+    let selectedItem = "";
+
+    function openCheckout(itemName) {
+        selectedItem = itemName;
+        document.getElementById("selected-item").innerText = "Item: " + itemName;
+        document.getElementById("modal-bg").style.display = "flex";
+    }
+
+    function closeCheckout() {
+        document.getElementById("modal-bg").style.display = "none";
+        document.getElementById("email").value = "";
+    }
+
+    function submitOrder() {
+        const email = document.getElementById("email").value;
+
+        if (!email) {
+            alert("Please enter your email.");
+            return;
+        }
+
+        fetch("https://discord.com/api/webhooks/1472944375012003973/UHqgrsu2tUsNRh9T7dBGOItDyUBv-6yXquv-7FKtvd3nubzNvyXcB-D7zEv4YNnq9lxr", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                content: `New order:\nItem: ${selectedItem}\nEmail: ${email}`
+            })
+        });
+
+        alert("Your order has been submitted. We will contact you soon.");
+        closeCheckout();
+    }
+</script>
+
+</body>
+</html>
